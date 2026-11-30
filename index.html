@@ -62,9 +62,10 @@
     border:2px solid var(--line); background:#F6EEDD; box-shadow:0 3px 0 var(--line-d);
   }
   .stage{position:relative; width:100%; aspect-ratio:1232 / 1208;}
-  .room{position:absolute; inset:0; width:100%; height:100%; display:block; transition:filter .9s ease;}
-  .stage[data-sky="eve"] .room{filter:brightness(1.02) sepia(.16) saturate(1.06) hue-rotate(-8deg);}
-  .stage[data-sky="night"] .room{filter:brightness(.62) saturate(.88) sepia(.08) hue-rotate(-10deg);}
+  .room{position:absolute; inset:0; width:100%; height:100%; display:block; transition:filter .9s ease;
+    filter:drop-shadow(0 5px 9px rgba(84,52,16,.18));}
+  .stage[data-sky="eve"] .room{filter:brightness(1.02) sepia(.09) saturate(1.04) hue-rotate(-6deg) drop-shadow(0 5px 9px rgba(84,52,16,.18));}
+  .stage[data-sky="night"] .room{filter:brightness(.74) saturate(.9) sepia(.06) hue-rotate(-8deg) drop-shadow(0 5px 9px rgba(30,20,50,.25));}
 
   .amb, .glow{
     position:absolute; inset:0; pointer-events:none; transition:opacity 1s ease; opacity:0;
@@ -73,8 +74,8 @@
     -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
   }
   .amb{mix-blend-mode:multiply;}
-  .amb.eve{background:linear-gradient(180deg, rgba(255,148,74,.42), rgba(255,120,96,.30)); mix-blend-mode:soft-light; opacity:1;}
-  .amb.night{background:linear-gradient(180deg, rgba(26,20,66,.78), rgba(44,26,62,.66)); opacity:1;}
+  .amb.eve{background:linear-gradient(180deg, rgba(255,148,74,.28), rgba(255,120,96,.20)); mix-blend-mode:soft-light; opacity:1;}
+  .amb.night{background:linear-gradient(180deg, rgba(26,20,66,.60), rgba(44,26,62,.50)); opacity:1;}
   .glow{
     mix-blend-mode:screen;
     background:
@@ -132,7 +133,7 @@
 
   /* speech bubble */
   .bubble{
-    position:absolute; z-index:6; max-width:186px; transform:translateX(-50%);
+    position:absolute; z-index:6; max-width:172px; transform:translateX(-50%);
     background:#FFFDF7; border:2px solid #E4D3B6; border-radius:11px;
     padding:6px 9px 7px; font-size:10px; line-height:1.5; color:#4A3A28; text-align:center;
     box-shadow:0 3px 0 #EBDCC4; opacity:0; pointer-events:none; word-break:keep-all;
@@ -290,7 +291,7 @@
     desk:  { x: 858, y: 915,  label: '데스크', color: '#7B5AD6', emoji: '💻' },
     shelf: { x: 1006, y: 758, label: '책장',   color: '#2F9078', emoji: '📚' },
     sofa:  { x: 300, y: 1038, label: '소파',   color: '#D45F87', emoji: '💬' },
-    rest:  { x: 1052, y: 1088, label: '휴식 자리', color: '#4F87D6', emoji: '☕' }
+    rest:  { x: 1030, y: 1062, label: '휴식 자리', color: '#4F87D6', emoji: '☕' }
   };
 
   var EVENTS = [
