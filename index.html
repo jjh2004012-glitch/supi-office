@@ -282,7 +282,7 @@
     desk:  { x: 858, y: 915,  label: '데스크', color: '#7B5AD6', emoji: '💻' },
     shelf: { x: 1006, y: 758, label: '책장',   color: '#2F9078', emoji: '📚' },
     sofa:  { x: 410, y: 990,  label: '소파',   color: '#D45F87', emoji: '💬' },
-    rest:  { x: 760, y: 1082, label: '휴식 자리', color: '#4F87D6', emoji: '☕' }
+    rest:  { x: 760, y: 1045, label: '라운지', color: '#4F87D6', emoji: '☕' }
   };
 
   var EVENTS = [
@@ -372,7 +372,7 @@
     if (h >= 21 || h < 7){
       return ['조용한 밤이에요. 푹 쉬세요.','오늘 하루도 수고 많았어요!','내일 07:30에 다시 만나요.'];
     }
-    return ['잠깐 소파에서 충전 중이에요.','다음 일정까지 여유 시간이에요.','따뜻한 차 한 잔 하고 올게요.'];
+    return ['잠깐 충전 중이에요.','다음 일정까지 여유 시간이에요.','따뜻한 차 한 잔 하고 올게요.'];
   }
 
   /* ── depth: 뒤쪽(작은 y)일수록 조금 작게 ── */
@@ -516,7 +516,7 @@
     if (s.ev){
       target = { zone: s.ev.zone, mode: s.ev.mode, verb: s.ev.verb, lines: s.ev.say, id: s.ev.id };
     } else if (sim && sim.force === 'rest'){
-      target = { zone: 'rest', mode: 'rest', verb: '소파에서 충전 중', lines: restLines(s.p.h), id: 'rest' };
+      target = { zone: 'rest', mode: 'rest', verb: '쉬는 중', lines: restLines(s.p.h), id: 'rest' };
     } else {
       target = { zone: 'rest', mode: 'rest', verb: '쉬는 중', lines: restLines(s.p.h), id: 'rest' };
     }
@@ -601,8 +601,8 @@
     if (act === 'live'){
       sim = null;
     } else if (act === 'rest'){
-      var now = nowParts();
-      sim = { h: now.h, m: now.m, force: 'rest' };
+      var k = kstNow();
+      sim = { h: k.getHours(), m: k.getMinutes(), force: 'rest' };
     } else {
       var e = findEvent(act);
       if (!e) return;
