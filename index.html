@@ -32,7 +32,8 @@
 
   /* ── top bar ── */
   .topbar{display:flex; align-items:center; justify-content:space-between; gap:10px;}
-  .brand{display:flex; align-items:center; gap:10px; min-width:0;}
+  .brand{display:flex; align-items:center; gap:10px; min-width:0; flex:1 1 auto; overflow:hidden;}
+  .brand-text{min-width:0; overflow:hidden; flex:1 1 auto;}
   .logo{
     width:44px; height:44px; flex:0 0 auto; border-radius:15px;
     background:linear-gradient(160deg,#B79CF8 0%,#6D4AD8 100%);
@@ -40,8 +41,8 @@
     box-shadow:0 8px 18px -8px rgba(109,74,216,.75), inset 0 1px 0 rgba(255,255,255,.45);
     letter-spacing:-1px;
   }
-  h1{font-size:19px; margin:0; letter-spacing:-.4px; white-space:nowrap;}
-  .tagline{margin:2px 0 0; font-size:11px; color:var(--sub); letter-spacing:.1px; white-space:nowrap;}
+  h1{font-size:19px; margin:0; letter-spacing:-.4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .tagline{margin:2px 0 0; font-size:11px; color:var(--sub); letter-spacing:.1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
   .clock-box{text-align:right; flex:0 0 auto;}
   .clock-time{font-size:21px; font-weight:800; letter-spacing:-.6px; font-variant-numeric:tabular-nums; line-height:1.1;}
   .clock-date{font-size:10.5px; color:var(--sub); margin-top:2px; font-weight:600;}
@@ -214,6 +215,14 @@
   .foot{text-align:center; font-size:10.5px; color:#8B82A6; line-height:1.6; padding-bottom:2px; font-weight:600;}
   .foot b{color:#7C5CE0;}
 
+  @media (max-width:430px){
+    .logo{width:40px; height:40px; font-size:20px; border-radius:13px;}
+    h1{font-size:17.5px;}
+    .tagline{font-size:10.5px;}
+    .clock-time{font-size:19px;}
+    .clock-date{font-size:10px;}
+    .brand{gap:8px;}
+  }
   @media (min-width:820px){
     .timeline{grid-auto-flow:row; grid-template-columns:repeat(4,1fr); overflow:visible; padding-bottom:0;}
     .tl{scroll-snap-align:none;}
@@ -231,7 +240,7 @@
   <header class="topbar">
     <div class="brand">
       <div class="logo" aria-hidden="true">ㅅ</div>
-      <div>
+      <div class="brand-text">
         <h1>숲이의 오피스</h1>
         <p class="tagline">Supi's Office · 루틴 시간표에 맞춰 움직여요</p>
       </div>
