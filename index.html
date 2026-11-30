@@ -62,19 +62,26 @@
     border:2px solid var(--line); background:#F6EEDD; box-shadow:0 3px 0 var(--line-d);
   }
   .stage{position:relative; width:100%; aspect-ratio:1232 / 1208;}
-  .room{position:absolute; inset:0; width:100%; height:100%; display:block;}
+  .room{position:absolute; inset:0; width:100%; height:100%; display:block; transition:filter .9s ease;}
+  .stage[data-sky="eve"] .room{filter:brightness(1.02) sepia(.16) saturate(1.06) hue-rotate(-8deg);}
+  .stage[data-sky="night"] .room{filter:brightness(.62) saturate(.88) sepia(.08) hue-rotate(-10deg);}
 
-  .amb, .glow{position:absolute; inset:0; pointer-events:none; transition:opacity .9s ease; opacity:0;}
-  .amb{background:linear-gradient(180deg, rgba(24,18,64,.72), rgba(46,30,74,.55)); mix-blend-mode:multiply;}
+  .amb, .glow{
+    position:absolute; inset:0; pointer-events:none; transition:opacity 1s ease; opacity:0;
+    -webkit-mask-image:url('assets/room_pixel.png'); mask-image:url('assets/room_pixel.png');
+    -webkit-mask-size:100% 100%; mask-size:100% 100%;
+    -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
+  }
+  .amb{mix-blend-mode:multiply;}
+  .amb.eve{background:linear-gradient(180deg, rgba(255,148,74,.42), rgba(255,120,96,.30)); mix-blend-mode:soft-light; opacity:1;}
+  .amb.night{background:linear-gradient(180deg, rgba(26,20,66,.78), rgba(44,26,62,.66)); opacity:1;}
   .glow{
     mix-blend-mode:screen;
     background:
-      radial-gradient(circle at 41.5% 18%, rgba(255,186,92,.45) 0%, rgba(255,186,92,0) 17%),
-      radial-gradient(circle at 60.5% 17%, rgba(255,186,92,.42) 0%, rgba(255,186,92,0) 16%),
-      radial-gradient(circle at 50% 62%, rgba(255,168,88,.16) 0%, rgba(255,168,88,0) 34%);
+      radial-gradient(circle at 41.5% 18%, rgba(255,186,92,.55) 0%, rgba(255,186,92,0) 15%),
+      radial-gradient(circle at 60.5% 17%, rgba(255,186,92,.52) 0%, rgba(255,186,92,0) 14%),
+      radial-gradient(circle at 52% 72%, rgba(255,158,78,.20) 0%, rgba(255,158,78,0) 30%);
   }
-  .amb.warm{opacity:.5;}
-  .amb.night{opacity:1;}
   .glow.on{opacity:1;}
 
   /* furniture hotspots */
@@ -280,10 +287,10 @@
   var CHAR_ASPECT = 224 / 204;   // 스프라이트 세로/가로
 
   var ZONES = {
-    desk:  { x: 792, y: 908,  label: '데스크', color: '#7B5AD6', emoji: '💻' },
-    shelf: { x: 1000, y: 742, label: '책장',   color: '#2F9078', emoji: '📚' },
-    sofa:  { x: 352, y: 1032, label: '소파',   color: '#D45F87', emoji: '💬' },
-    rest:  { x: 902, y: 1080, label: '휴식 자리', color: '#4F87D6', emoji: '☕' }
+    desk:  { x: 858, y: 915,  label: '데스크', color: '#7B5AD6', emoji: '💻' },
+    shelf: { x: 1006, y: 758, label: '책장',   color: '#2F9078', emoji: '📚' },
+    sofa:  { x: 300, y: 1038, label: '소파',   color: '#D45F87', emoji: '💬' },
+    rest:  { x: 1052, y: 1088, label: '휴식 자리', color: '#4F87D6', emoji: '☕' }
   };
 
   var EVENTS = [
@@ -431,10 +438,9 @@
     var k = (h >= 5 && h < 7.5) ? 'dawn' : (h >= 7.5 && h < 17) ? 'day' : (h >= 17 && h < 20) ? 'eve' : 'night';
     if (k === lastSky) return;
     lastSky = k;
-    el.amb.className = 'amb' + (k === 'eve' ? ' warm' : k === 'night' ? ' night' : '');
+    el.stage.setAttribute('data-sky', k);
+    el.amb.className = 'amb' + (k === 'eve' ? ' eve' : k === 'night' ? ' night' : '');
     el.glow.className = 'glow' + (k === 'eve' || k === 'night' ? ' on' : '');
-    el.glow.style.opacity = (k === 'eve') ? '0.55' : (k === 'night' ? '1' : '0');
-    el.amb.style.opacity = (k === 'eve') ? '0.42' : (k === 'night' ? '0.88' : '0');
   }
 
   /* ── character ── */
