@@ -12,5 +12,9 @@
 </head>
 <body>
 <div class="wrap"><iframe src="./index.html" title="숲이의 오피스 390 미리보기"></iframe></div>
+<script>
+  // cache-bust the inner app for verification runs
+  document.querySelector('iframe').src = './index.html?v=' + Math.floor(Date.now() / 1000);
+</script>
 </body>
 </html>
